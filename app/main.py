@@ -5,7 +5,9 @@ from app.core.director import (
     create_plan,
     get_plan,
     approve_plan,
-    reject_plan
+    reject_plan,
+    approve_research_review,
+    reject_research_review,
 )
 from app.core.executor import execute_plan
 from app.core.security import verify_api_key
@@ -19,6 +21,10 @@ app = FastAPI(
 
 class PlanRequest(BaseModel):
     prompt: str
+
+
+class ResearchReviewDecision(BaseModel):
+    result_hash: str
 
 
 @app.get("/")
@@ -63,6 +69,34 @@ def approve_project(project_id: str):
 def reject_project(project_id: str):
     try:
         return reject_plan(project_id)
+    except ValueError as error:
+        raise HTTPException(status_code=400, detail=str(error))
+
+
+@app.post(
+    "/plan/{project_id}/research-review/approve",
+    dependencies=[Depends(verify_api_key)],
+)
+def approve_project_research_review(
+    project_id: str,
+    decision: ResearchReviewDecision,
+):
+    try:
+        return approve_research_review(project_id, decision.result_hash)
+    except ValueError as error:
+        raise HTTPException(status_code=400, detail=str(error))
+
+
+@app.post(
+    "/plan/{project_id}/research-review/reject",
+    dependencies=[Depends(verify_api_key)],
+)
+def reject_project_research_review(
+    project_id: str,
+    decision: ResearchReviewDecision,
+):
+    try:
+        return reject_research_review(project_id, decision.result_hash)
     except ValueError as error:
         raise HTTPException(status_code=400, detail=str(error))
 

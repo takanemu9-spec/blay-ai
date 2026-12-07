@@ -1,3 +1,6 @@
+import hashlib
+import json
+
 import pytest
 from app.core import executor
 
@@ -255,3 +258,75 @@ def test_executor_pauses_for_review_without_failing(monkeypatch):
     assert result["execution"]["error"] is None
     assert result["tasks"][0]["status"] == "needs_review"
     assert result["tasks"][0]["result"]["limitations"]
+    review = result["review"]
+    expected_serialized = json.dumps(
+        result["tasks"][0]["result"],
+        sort_keys=True,
+        ensure_ascii=False,
+        separators=(",", ":"),
+    )
+    assert review["status"] == "pending"
+    assert review["agent"] == "Research Agent"
+    assert review["result_snapshot"] == result["tasks"][0]["result"]
+    assert review["result_hash"] == hashlib.sha256(
+        expected_serialized.encode("utf-8")
+    ).hexdigest()
+    assert review["requested_at"]
+
+
+def test_executor_persists_research_review_and_event(monkeypatch, tmp_path):
+    from app.core import memory
+
+    db_path = tmp_path / "research_review_test.db"
+    monkeypatch.setattr(memory, "DB_PATH", db_path)
+    memory.init_db()
+
+    class ReviewAgent:
+        def run(self, plan, task, context):
+            return {
+                "agent": "Research Agent",
+                "status": "needs_review",
+                "findings": [],
+                "evidence": [],
+                "limitations": ["Riset eksternal belum aktif."],
+                "passed": False,
+            }
+
+    monkeypatch.setitem(
+        executor.AGENT_REGISTRY,
+        "Research Agent",
+        ReviewAgent(),
+    )
+
+    plan = sample_plan()
+    plan["instruction"] = "Test research review persistence"
+    result = executor.execute_plan(plan)
+
+    saved_plan = memory.get_plan("executor-test-001")
+    events = memory.get_project_events("executor-test-001")
+    saved_review = saved_plan["review"]
+    expected_serialized = json.dumps(
+        saved_review["result_snapshot"],
+        sort_keys=True,
+        ensure_ascii=False,
+        separators=(",", ":"),
+    )
+
+    assert saved_plan["status"] == "needs_review"
+    assert saved_review["status"] == "pending"
+    assert saved_review["agent"] == "Research Agent"
+    assert saved_review["result_snapshot"] == saved_plan["tasks"][0]["result"]
+    assert saved_review["result_hash"] == hashlib.sha256(
+        expected_serialized.encode("utf-8")
+    ).hexdigest()
+    assert result["review"] == saved_review
+
+    review_events = [
+        event for event in events
+        if event["event_type"] == "research_review_requested"
+    ]
+    assert len(review_events) == 1
+    assert review_events[0]["details"] == {
+        "agent": "Research Agent",
+        "result_hash": saved_review["result_hash"],
+    }

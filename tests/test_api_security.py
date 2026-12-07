@@ -24,6 +24,8 @@ def test_protected_endpoints_reject_missing_api_key(monkeypatch):
         ("GET", "/plan/security-test"),
         ("POST", "/plan/security-test/approve"),
         ("POST", "/plan/security-test/reject"),
+        ("POST", "/plan/security-test/research-review/approve"),
+        ("POST", "/plan/security-test/research-review/reject"),
         ("POST", "/plan/security-test/execute"),
     ]
 
