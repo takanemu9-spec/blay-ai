@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090f0c">
+    <title>BLAY — Agent workspace</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Navigasi utama">
+        <a class="brand" href="#/dashboard" aria-label="BLAY beranda">
+          <span class="brand-mark">b</span>
+          <span class="brand-name">blay<span>.</span></span>
+        </a>
+
+        <div class="workspace-switcher">
+          <span class="workspace-avatar">B</span>
+          <span class="workspace-copy"><strong>BLAY workspace</strong><small>Personal workspace</small></span>
+          <span class="chevron">⌄</span>
+        </div>
+
+        <p class="nav-label">WORKSPACE</p>
+        <nav class="main-nav">
+          <a class="nav-item active" data-route="dashboard" href="#/dashboard"><span class="nav-icon">⌂</span>Ringkasan</a>
+          <a class="nav-item" data-route="projects" href="#/projects"><span class="nav-icon">▤</span>Semua proyek<span class="nav-count">4</span></a>
+          <a class="nav-item" data-section="reviews" href="#/dashboard#reviews"><span class="nav-icon">◷</span>Perlu ditinjau<span class="nav-count alert-count">1</span></a>
+          <a class="nav-item" data-section="agents" href="#/dashboard#agents"><span class="nav-icon">✳</span>Agents</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="usage-card" id="usage">
+            <div class="usage-heading"><span>Penggunaan bulan ini</span><span>68%</span></div>
+            <div class="usage-track"><span></span></div>
+            <small>680 dari 1.000 credits</small>
+            <a href="#/dashboard#usage">Lihat penggunaan <span>↗</span></a>
+          </div>
+          <a class="nav-item" href="#settings"><span class="nav-icon">⚙</span>Pengaturan</a>
+          <div class="user-profile">
+            <span class="user-avatar">AR</span>
+            <span class="workspace-copy"><strong>Aditya Rahman</strong><small>Owner</small></span>
+            <span class="chevron">···</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumbs"><span>Workspace</span><span class="crumb-separator">/</span><strong id="breadcrumb-current">Ringkasan</strong></div>
+          <div class="topbar-actions">
+            <span class="preview-pill"><span></span>Preview statis</span>
+            <button class="icon-button" type="button" aria-label="Notifikasi">♧<i></i></button>
+            <span class="top-avatar">AR</span>
+          </div>
+        </header>
+
+        <div class="page-wrap">
+          <div class="page-view" data-page="dashboard" id="dashboard-page">
+          <section class="welcome-row">
+            <div>
+              <p class="eyebrow">SENIN, 7 DESEMBER 2026</p>
+              <h1>Selamat pagi, Aditya <span class="wave">✳</span></h1>
+              <p class="subtitle">Pantau pekerjaan agents dan lanjutkan dari titik terakhir.</p>
+            </div>
+            <button class="primary-button" id="new-project" type="button"><span>＋</span> Proyek baru</button>
+          </section>
+
+          <section class="metrics-grid" aria-label="Ringkasan workspace">
+            <article class="metric-card">
+              <div class="metric-top"><span class="metric-icon lavender">▤</span><span class="metric-trend">+2 minggu ini ↗</span></div>
+              <p>Total proyek</p><div class="metric-value">12</div><small>Semua proyek workspace</small>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span class="metric-icon mint">✓</span><span class="metric-trend">+18% ↗</span></div>
+              <p>Selesai</p><div class="metric-value">8</div><small>Proyek berhasil diselesaikan</small>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span class="metric-icon amber">◷</span><span class="metric-neutral">Butuh perhatian</span></div>
+              <p>Menunggu review</p><div class="metric-value">1</div><small>Satu keputusan diperlukan</small>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span class="metric-icon blue">✳</span><span class="metric-neutral">3 aktif</span></div>
+              <p>Agents aktif</p><div class="metric-value">3<span class="metric-denom"> / 3</span></div><small>Research, Tech, dan QA</small>
+            </article>
+          </section>
+
+          <section class="section-block" id="reviews">
+            <div class="section-heading">
+              <div><div class="title-with-count"><h2>Perlu ditinjau</h2><span class="count-badge">1</span></div><p>Review hasil agent sebelum proyek dilanjutkan.</p></div>
+              <a class="text-link" href="#/projects">Lihat semua proyek <span>→</span></a>
+            </div>
+
+            <article class="review-card">
+              <div class="review-main">
+                <div class="review-project-icon">MP</div>
+                <div class="review-copy">
+                  <div class="review-title-line"><h3>Riset pasar produk baru</h3><span class="status-chip pending"><span></span>Menunggu review</span></div>
+                  <p>Research Agent menyelesaikan analisis awal dan menunggu pemeriksaan manusia.</p>
+                  <div class="review-meta"><span>◷ Diajukan 12 menit lalu</span><span class="meta-dot">·</span><span>Oleh <b>Research Agent</b></span><span class="meta-dot">·</span><span>Versi <b>SHA-256 terikat</b></span></div>
+                </div>
+              </div>
+              <div class="review-divider"></div>
+              <div class="review-bottom">
+                <div class="review-summary"><span class="summary-check">✓</span><span><b>Hasil riset siap diperiksa</b><small>Temuan dan batasan tersedia untuk ditinjau</small></span></div>
+                <div class="review-actions"><button class="secondary-button" data-preview-action="Lihat hasil riset">Lihat hasil</button><button class="approve-button" data-preview-action="Setujui review">Setujui <span>→</span></button></div>
+              </div>
+            </article>
+          </section>
+
+          <section class="section-block dashboard-projects">
+            <div class="section-heading project-heading">
+              <div><h2>Proyek terbaru</h2><p>Aktivitas proyek dalam workspace Anda.</p></div>
+              <a class="text-link" href="#/projects">Semua proyek <span>→</span></a>
+            </div>
+            <div class="recent-project-list">
+              <article class="project-row" data-project-id="market-research" data-status="active" data-name="riset pasar produk baru">
+                <div class="project-icon peach">MP</div><div class="project-name"><strong>Riset pasar produk baru</strong><small>Diperbarui 12 menit lalu</small></div>
+                <span class="status-chip pending"><span></span>Perlu review</span><a class="recent-open" href="#/projects/market-research">Buka proyek →</a>
+              </article>
+              <article class="project-row" data-project-id="fintech-competitors" data-status="active" data-name="analisis kompetitor fintech">
+                <div class="project-icon sky">FK</div><div class="project-name"><strong>Analisis kompetitor fintech</strong><small>Diperbarui 1 jam lalu</small></div>
+                <span class="status-chip running"><span></span>Berjalan</span><a class="recent-open" href="#/projects/fintech-competitors">Buka proyek →</a>
+              </article>
+              <article class="project-row" data-project-id="content-strategy" data-status="completed" data-name="strategi konten kuartal 1">
+                <div class="project-icon lilac">SK</div><div class="project-name"><strong>Strategi konten kuartal 1</strong><small>Diperbarui kemarin</small></div>
+                <span class="status-chip done"><span></span>Selesai</span><a class="recent-open" href="#/projects/content-strategy">Buka proyek →</a>
+              </article>
+            </div>
+          </section>
+
+          <section class="agents-strip" id="agents">
+            <div class="agents-intro"><span class="agents-spark">✳</span><div><h2>Alur kerja agents</h2><p>Setiap proyek bergerak melalui tiga tahap.</p></div></div>
+            <div class="agent-flow"><div class="flow-agent"><span class="flow-icon research">R</span><span><b>Research Agent</b><small>Kumpulkan informasi</small></span></div><span class="flow-arrow">→</span><div class="flow-agent"><span class="flow-icon tech">T</span><span><b>Tech Agent</b><small>Rancang solusi</small></span></div><span class="flow-arrow">→</span><div class="flow-agent"><span class="flow-icon qa">Q</span><span><b>QA Agent</b><small>Periksa hasil</small></span></div></div>
+          </section>
+          </div>
+
+          <div class="page-view" data-page="projects" id="projects-page" hidden>
+            <section class="projects-page-heading">
+              <div><p class="eyebrow">WORKSPACE</p><h1>Semua proyek</h1><p class="subtitle">Aktivitas proyek dalam workspace Anda.</p></div>
+              <button class="primary-button" id="new-project-all" type="button"><span>＋</span> Proyek baru</button>
+            </section>
+            <section class="section-block all-projects-section" id="all-projects">
+              <div class="project-toolbar">
+                <div class="filter-tabs" role="tablist" aria-label="Filter proyek">
+                  <button class="filter-tab active" type="button" data-filter="all">Semua <span>4</span></button>
+                  <button class="filter-tab" type="button" data-filter="active">Berjalan <span>2</span></button>
+                  <button class="filter-tab" type="button" data-filter="completed">Selesai <span>1</span></button>
+                </div>
+                <label class="search-box"><span>⌕</span><input id="project-search" type="search" placeholder="Cari proyek..." aria-label="Cari proyek"></label>
+              </div>
+              <div class="project-list" id="project-list">
+              <article class="project-row" data-project-id="market-research" data-status="active" data-name="riset pasar produk baru">
+                <div class="project-icon peach">MP</div><div class="project-name"><strong>Riset pasar produk baru</strong><small>Diperbarui 12 menit lalu</small></div>
+                <div class="project-agents"><span class="agent-avatar research">R</span><span class="agent-avatar tech">T</span><span class="agent-avatar qa">Q</span><small>3 agents</small></div>
+                <span class="status-chip pending"><span></span>Perlu review</span><div class="project-progress"><div class="progress-track"><span style="width:34%"></span></div><small>1 dari 3 tahap</small></div><button class="row-menu" type="button" aria-label="Menu proyek">···</button>
+              </article>
+              <article class="project-row" data-project-id="fintech-competitors" data-status="active" data-name="analisis kompetitor fintech">
+                <div class="project-icon sky">FK</div><div class="project-name"><strong>Analisis kompetitor fintech</strong><small>Diperbarui 1 jam lalu</small></div>
+                <div class="project-agents"><span class="agent-avatar research">R</span><span class="agent-avatar tech">T</span><span class="agent-avatar qa">Q</span><small>3 agents</small></div>
+                <span class="status-chip running"><span></span>Berjalan</span><div class="project-progress"><div class="progress-track"><span style="width:68%"></span></div><small>2 dari 3 tahap</small></div><button class="row-menu" type="button" aria-label="Menu proyek">···</button>
+              </article>
+              <article class="project-row" data-project-id="content-strategy" data-status="completed" data-name="strategi konten kuartal 1">
+                <div class="project-icon lilac">SK</div><div class="project-name"><strong>Strategi konten kuartal 1</strong><small>Diperbarui kemarin</small></div>
+                <div class="project-agents"><span class="agent-avatar research">R</span><span class="agent-avatar tech">T</span><span class="agent-avatar qa">Q</span><small>3 agents</small></div>
+                <span class="status-chip done"><span></span>Selesai</span><div class="project-progress"><div class="progress-track complete"><span style="width:100%"></span></div><small>3 dari 3 tahap</small></div><button class="row-menu" type="button" aria-label="Menu proyek">···</button>
+              </article>
+              <article class="project-row" data-project-id="regional-expansion" data-status="draft" data-name="rencana ekspansi regional">
+                <div class="project-icon butter">ER</div><div class="project-name"><strong>Rencana ekspansi regional</strong><small>Diperbarui 2 hari lalu</small></div>
+                <div class="project-agents"><span class="agent-avatar research">R</span><span class="agent-avatar tech">T</span><span class="agent-avatar qa">Q</span><small>3 agents</small></div>
+                <span class="status-chip draft"><span></span>Draft</span><div class="project-progress"><div class="progress-track"><span style="width:0%"></span></div><small>Belum dimulai</small></div><button class="row-menu" type="button" aria-label="Menu proyek">···</button>
+              </article>
+              <p class="empty-state" id="empty-state" hidden>Tidak ada proyek yang cocok dengan pencarian.</p>
+            </div>
+            </section>
+          </div>
+
+          <div class="page-view" data-page="project-detail" id="project-detail-page" hidden>
+            <a class="back-link" href="#/projects"><span>←</span> Kembali ke daftar proyek</a>
+            <section class="detail-page-heading">
+              <div class="detail-project-icon" id="detail-project-icon">BL</div>
+              <div class="detail-title-copy">
+                <p class="eyebrow">DETAIL PROYEK</p>
+                <h1 id="detail-project-name">Nama proyek</h1>
+                <p class="subtitle" id="detail-updated">Diperbarui</p>
+              </div>
+              <span class="status-chip" id="detail-project-status"><span></span>Status</span>
+              <button class="secondary-button detail-edit-button" id="edit-project-button" type="button">✎ Edit proyek</button>
+            </section>
+            <div class="detail-grid">
+              <section class="detail-card">
+                <div class="detail-card-heading"><div><p class="eyebrow">RINGKASAN</p><h2>Ikhtisar proyek</h2></div><span class="detail-mark">✳</span></div>
+                <p class="detail-summary" id="detail-summary"></p>
+                <div class="detail-progress-heading"><span>Progres workflow</span><b id="detail-progress-label"></b></div>
+                <div class="detail-progress-track"><span id="detail-progress-bar"></span></div>
+                <div class="detail-meta-grid"><div><small>Tahap aktif</small><b id="detail-current-stage"></b></div><div><small>Agents</small><b>3 agents</b></div></div>
+                <div class="detail-description"><h3>Tujuan proyek</h3><p id="detail-objective"></p></div>
+                <div class="detail-description detail-instruction"><h3>Instruksi proyek</h3><p id="detail-instruction"></p></div>
+              </section>
+              <section class="detail-card agent-detail-card">
+                <div class="detail-card-heading"><div><p class="eyebrow">EKSEKUSI</p><h2>Alur agents</h2></div><span class="detail-mark">↗</span></div>
+                <div class="detail-agent-list">
+                  <div class="detail-agent-step" data-agent-step="research"><span class="detail-agent-icon research">R</span><span class="detail-agent-copy"><b>Research Agent</b><small></small></span><span class="detail-agent-state"></span></div>
+                  <div class="detail-agent-step" data-agent-step="tech"><span class="detail-agent-icon tech">T</span><span class="detail-agent-copy"><b>Tech Agent</b><small></small></span><span class="detail-agent-state"></span></div>
+                  <div class="detail-agent-step" data-agent-step="qa"><span class="detail-agent-icon qa">Q</span><span class="detail-agent-copy"><b>QA Agent</b><small></small></span><span class="detail-agent-state"></span></div>
+                </div>
+                <p class="detail-note">Status ini adalah data preview statis.</p>
+              </section>
+            </div>
+            <section class="detail-card task-card" aria-labelledby="task-card-title">
+              <div class="detail-card-heading task-card-heading">
+                <div><p class="eyebrow">TINDAKAN PROYEK</p><h2 id="task-card-title">Tugas <span class="task-count" id="task-count">0</span></h2></div>
+                <button class="primary-button add-task-button" id="add-task-button" type="button"><span>＋</span> Tambah tugas</button>
+              </div>
+              <div class="task-list" id="task-list" role="list"></div>
+              <p class="task-empty" id="task-empty">Belum ada tugas untuk proyek ini.</p>
+            </section>
+          </div>
+
+          <footer class="page-footer"><span>BLAY workspace <span class="footer-dot">·</span> Preview statis</span><span>Butuh bantuan? <a href="mailto:support@example.com">Hubungi tim</a></span></footer>
+        </div>
+      </main>
+    </div>
+    <dialog class="edit-dialog" id="project-edit-dialog" aria-labelledby="edit-dialog-title">
+      <form id="project-edit-form">
+        <div class="edit-dialog-heading"><div><p class="eyebrow">PENGATURAN PROYEK</p><h2 id="edit-dialog-title">Edit proyek</h2></div><button class="dialog-close" id="cancel-project-edit" type="button" aria-label="Tutup">×</button></div>
+        <label class="edit-field" for="edit-project-name">Nama proyek<input id="edit-project-name" name="name" type="text" minlength="2" maxlength="100" required></label>
+        <label class="edit-field" for="edit-project-objective">Tujuan proyek<textarea id="edit-project-objective" name="objective" rows="3" minlength="5" maxlength="500" required></textarea><small>Ringkasan tujuan yang ditampilkan pada detail proyek.</small></label>
+        <label class="edit-field" for="edit-project-instruction">Instruksi proyek<textarea id="edit-project-instruction" name="instruction" rows="4" minlength="5" maxlength="2000" required></textarea><small>Instruksi ini disimpan sebagai data preview dan belum dikirim ke agents.</small></label>
+        <p class="edit-storage-note">Perubahan disimpan di browser ini.</p>
+        <div class="edit-dialog-actions"><button class="secondary-button" id="dismiss-project-edit" type="button">Batal</button><button class="primary-button" type="submit">Simpan perubahan</button></div>
+      </form>
+    </dialog>
+    <dialog class="edit-dialog task-dialog" id="task-create-dialog" aria-labelledby="task-dialog-title">
+      <form id="task-create-form">
+        <div class="edit-dialog-heading"><div><p class="eyebrow">TINDAKAN PROYEK</p><h2 id="task-dialog-title">Tambah tugas</h2></div><button class="dialog-close" id="cancel-task-dialog" type="button" aria-label="Tutup">×</button></div>
+        <label class="edit-field" for="new-task-name">Nama tugas<input id="new-task-name" name="name" type="text" minlength="2" maxlength="120" required></label>
+        <label class="edit-field" for="new-task-status">Status<select id="new-task-status" name="status" required><option value="todo">Belum dimulai</option><option value="in_progress">Berjalan</option><option value="done">Selesai</option></select></label>
+        <label class="edit-field" for="new-task-due-date">Tenggat<input id="new-task-due-date" name="dueDate" type="date" required></label>
+        <p class="edit-storage-note">Tugas disimpan di browser ini bersama proyek.</p>
+        <div class="edit-dialog-actions"><button class="secondary-button" id="dismiss-task-dialog" type="button">Batal</button><button class="primary-button" type="submit">Simpan tugas</button></div>
+      </form>
+    </dialog>
+    <dialog class="edit-dialog task-dialog" id="task-edit-dialog" aria-labelledby="task-edit-dialog-title">
+      <form id="task-edit-form">
+        <div class="edit-dialog-heading"><div><p class="eyebrow">TINDAKAN PROYEK</p><h2 id="task-edit-dialog-title">Edit tugas</h2></div><button class="dialog-close" id="close-task-edit" type="button" aria-label="Tutup">×</button></div>
+        <label class="edit-field" for="edit-task-name">Nama tugas<input id="edit-task-name" name="name" type="text" minlength="2" maxlength="120" required></label>
+        <label class="edit-field" for="edit-task-status">Status<select id="edit-task-status" name="status" required><option value="todo">Belum dimulai</option><option value="in_progress">Berjalan</option><option value="done">Selesai</option></select></label>
+        <label class="edit-field" for="edit-task-due-date">Tenggat<input id="edit-task-due-date" name="dueDate" type="date" required></label>
+        <p class="edit-storage-note">Perubahan disimpan di browser ini bersama proyek.</p>
+        <div class="edit-dialog-actions"><button class="secondary-button" id="cancel-task-edit" type="button">Batal</button><button class="primary-button" type="submit">Simpan perubahan</button></div>
+      </form>
+    </dialog>
+    <dialog class="edit-dialog task-dialog" id="task-delete-dialog" aria-labelledby="task-delete-dialog-title">
+      <div class="task-delete-content">
+        <div class="edit-dialog-heading"><div><p class="eyebrow">TINDAKAN PROYEK</p><h2 id="task-delete-dialog-title">Hapus tugas?</h2></div><button class="dialog-close" id="close-task-delete" type="button" aria-label="Tutup">×</button></div>
+        <p class="task-delete-message">Tugas <strong id="task-delete-name"></strong> akan dihapus dari proyek ini.</p>
+        <p class="edit-storage-note">Tindakan ini tidak dapat dibatalkan.</p>
+        <div class="edit-dialog-actions"><button class="secondary-button" id="cancel-task-delete" type="button">Batal</button><button class="danger-button" id="confirm-task-delete" type="button">Hapus tugas</button></div>
+      </div>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

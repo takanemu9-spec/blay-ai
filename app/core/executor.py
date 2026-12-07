@@ -1,3 +1,5 @@
+import hashlib
+import json
 from datetime import datetime, timezone
 
 from app.agents.research_agent import ResearchAgent
@@ -33,7 +35,7 @@ def execute_plan(plan: dict) -> dict:
         raise ValueError("Tidak ada tugas untuk dieksekusi")
 
     if plan.get("execution", {}).get("status") in (
-        "running", "completed"
+        "running", "completed", "needs_review"
     ):
         raise ValueError("Project sudah atau sedang dieksekusi")
 
@@ -84,6 +86,45 @@ def execute_plan(plan: dict) -> dict:
                     "status": result["status"]
                 }
             )
+
+            if result["status"] == "needs_review":
+                plan["status"] = "needs_review"
+                plan["execution"]["status"] = "needs_review"
+                plan["execution"]["completed_at"] = now()
+
+                if agent_name == "Research Agent":
+                    serialized_result = json.dumps(
+                        result,
+                        sort_keys=True,
+                        ensure_ascii=False,
+                        separators=(",", ":"),
+                    )
+                    result_hash = hashlib.sha256(
+                        serialized_result.encode("utf-8")
+                    ).hexdigest()
+                    plan["review"] = {
+                        "status": "pending",
+                        "agent": agent_name,
+                        "result_hash": result_hash,
+                        "result_snapshot": json.loads(serialized_result),
+                        "requested_at": now(),
+                    }
+
+                    save_plan(
+                        plan,
+                        "research_review_requested",
+                        {
+                            "agent": agent_name,
+                            "result_hash": result_hash,
+                        },
+                    )
+
+                save_plan(
+                    plan,
+                    "execution_needs_review",
+                    {"agent": agent_name}
+                )
+                return plan
 
             if result["status"] != "completed":
                 raise ValueError(
