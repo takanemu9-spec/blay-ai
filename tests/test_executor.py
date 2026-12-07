@@ -226,3 +226,32 @@ def test_executor_persists_qa_failure_to_sqlite(monkeypatch, tmp_path):
     assert saved_plan["execution"]["status"] == "failed"
     assert saved_plan["execution"]["error"] == "QA gagal"
     assert len(events) >= 1
+
+
+def test_executor_pauses_for_review_without_failing(monkeypatch):
+    plan = sample_plan()
+
+    class ReviewAgent:
+        def run(self, plan, task, context):
+            return {
+                "status": "needs_review",
+                "passed": False,
+                "limitations": ["Research needs verification"],
+            }
+
+    monkeypatch.setattr(
+        executor, "save_plan", lambda *args: None
+    )
+    monkeypatch.setitem(
+        executor.AGENT_REGISTRY,
+        "Research Agent",
+        ReviewAgent(),
+    )
+
+    result = executor.execute_plan(plan)
+
+    assert result["status"] == "needs_review"
+    assert result["execution"]["status"] == "needs_review"
+    assert result["execution"]["error"] is None
+    assert result["tasks"][0]["status"] == "needs_review"
+    assert result["tasks"][0]["result"]["limitations"]
