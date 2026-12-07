@@ -10,6 +10,9 @@ const projectEditDialog = document.querySelector("#project-edit-dialog");
 const projectEditForm = document.querySelector("#project-edit-form");
 const taskCreateDialog = document.querySelector("#task-create-dialog");
 const taskCreateForm = document.querySelector("#task-create-form");
+const taskEditDialog = document.querySelector("#task-edit-dialog");
+const taskEditForm = document.querySelector("#task-edit-form");
+const taskDeleteDialog = document.querySelector("#task-delete-dialog");
 const taskStatusLabels = {
   todo: "Belum dimulai",
   in_progress: "Berjalan",
@@ -176,6 +179,14 @@ function localDateKey(date = new Date()) {
   return `${year}-${month}-${day}`;
 }
 
+function isValidDateKey(dateKey) {
+  const parts = dateKey.split("-").map(Number);
+  if (parts.length !== 3 || parts.some((part) => !Number.isInteger(part) || part < 1)) {
+    return false;
+  }
+  return localDateKey(new Date(parts[0], parts[1] - 1, parts[2])) === dateKey;
+}
+
 function formatTaskDate(dateKey) {
   const [year, month, day] = dateKey.split("-").map(Number);
   return new Intl.DateTimeFormat("id-ID", {
@@ -220,7 +231,19 @@ function renderProjectTasks(projectId) {
       status.append(option);
     }
     status.value = task.status;
-    item.append(copy, status);
+    const editButton = document.createElement("button");
+    editButton.className = "task-edit-button";
+    editButton.type = "button";
+    editButton.dataset.taskId = task.id;
+    editButton.setAttribute("aria-label", `Edit tugas ${task.name}`);
+    editButton.textContent = "Edit";
+    const deleteButton = document.createElement("button");
+    deleteButton.className = "task-delete-button";
+    deleteButton.type = "button";
+    deleteButton.dataset.taskId = task.id;
+    deleteButton.setAttribute("aria-label", `Hapus tugas ${task.name}`);
+    deleteButton.textContent = "Hapus";
+    item.append(copy, status, editButton, deleteButton);
 
     if (task.status !== "done" && task.dueDate < localDateKey()) {
       const overdue = document.createElement("span");
@@ -265,6 +288,145 @@ document.querySelector("#task-list").addEventListener("change", (event) => {
 
   renderProjectTasks(projectId);
   showToast("Status tugas disimpan di browser ini.");
+});
+
+function openTaskEditor(projectId, taskId) {
+  const task = getProjectFields(projectId).tasks.find((item) => item.id === taskId);
+  if (!task) {
+    showToast("Tugas tidak ditemukan pada proyek ini.");
+    return;
+  }
+
+  taskEditDialog.dataset.projectId = projectId;
+  taskEditDialog.dataset.taskId = taskId;
+  document.querySelector("#edit-task-name").value = task.name;
+  document.querySelector("#edit-task-status").value = task.status;
+  document.querySelector("#edit-task-due-date").value = task.dueDate;
+  taskEditForm.querySelectorAll("input, select").forEach((field) => field.setCustomValidity(""));
+  taskEditDialog.showModal();
+  document.querySelector("#edit-task-name").focus();
+}
+
+document.querySelector("#task-list").addEventListener("click", (event) => {
+  const deleteButton = event.target.closest(".task-delete-button[data-task-id]");
+  if (deleteButton) {
+    const { projectId } = currentRoute();
+    const task = projectId && getProjectFields(projectId).tasks.find((item) => item.id === deleteButton.dataset.taskId);
+    if (!task) {
+      showToast("Tugas tidak ditemukan pada proyek ini.");
+      return;
+    }
+    taskDeleteDialog.dataset.projectId = projectId;
+    taskDeleteDialog.dataset.taskId = task.id;
+    document.querySelector("#task-delete-name").textContent = `“${task.name}”`;
+    taskDeleteDialog.showModal();
+    document.querySelector("#confirm-task-delete").focus();
+    return;
+  }
+
+  const button = event.target.closest(".task-edit-button[data-task-id]");
+  if (!button) return;
+  const { projectId } = currentRoute();
+  if (projectId) openTaskEditor(projectId, button.dataset.taskId);
+});
+
+document.querySelectorAll("#close-task-delete, #cancel-task-delete").forEach((button) => {
+  button.addEventListener("click", () => taskDeleteDialog.close());
+});
+
+document.querySelector("#confirm-task-delete").addEventListener("click", () => {
+  const projectId = taskDeleteDialog.dataset.projectId;
+  const taskId = taskDeleteDialog.dataset.taskId;
+  if (!projectDescriptions[projectId] || !taskId) {
+    taskDeleteDialog.close();
+    showToast("Tugas tidak ditemukan pada proyek ini.");
+    return;
+  }
+
+  const fields = getProjectFields(projectId);
+  const taskExists = fields.tasks.some((task) => task.id === taskId);
+  if (!taskExists) {
+    taskDeleteDialog.close();
+    showToast("Tugas tidak ditemukan pada proyek ini.");
+    return;
+  }
+
+  const previousProjectData = savedProjectFields[projectId];
+  savedProjectFields[projectId] = {
+    ...fields,
+    tasks: fields.tasks.filter((task) => task.id !== taskId),
+  };
+
+  if (!persistProjectFields()) {
+    if (previousProjectData === undefined) delete savedProjectFields[projectId];
+    else savedProjectFields[projectId] = previousProjectData;
+    showToast("Tugas tidak terhapus. Periksa penyimpanan browser.");
+    return;
+  }
+
+  taskDeleteDialog.close();
+  renderProjectTasks(projectId);
+  showToast("Tugas dihapus dari proyek ini.");
+});
+
+document.querySelectorAll("#close-task-edit, #cancel-task-edit").forEach((button) => {
+  button.addEventListener("click", () => taskEditDialog.close());
+});
+
+taskEditForm.querySelectorAll("input, select").forEach((field) => {
+  field.addEventListener("input", () => field.setCustomValidity(""));
+  field.addEventListener("change", () => field.setCustomValidity(""));
+});
+
+taskEditForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const projectId = taskEditDialog.dataset.projectId;
+  const taskId = taskEditDialog.dataset.taskId;
+  const nameField = document.querySelector("#edit-task-name");
+  const statusField = document.querySelector("#edit-task-status");
+  const dueDateField = document.querySelector("#edit-task-due-date");
+  const name = nameField.value.trim();
+  const status = statusField.value;
+  const dueDate = dueDateField.value;
+
+  nameField.setCustomValidity(
+    name.length < 2 || name.length > 120 ? "Nama tugas harus terdiri dari 2–120 karakter." : "",
+  );
+  statusField.setCustomValidity(
+    Object.hasOwn(taskStatusLabels, status) ? "" : "Pilih status tugas yang tersedia.",
+  );
+  dueDateField.setCustomValidity(dueDate ? "" : "Tenggat wajib diisi.");
+  if (!taskEditForm.reportValidity()) return;
+  if (!isValidDateKey(dueDate)) {
+    dueDateField.setCustomValidity("Masukkan tanggal tenggat yang valid.");
+    dueDateField.reportValidity();
+    return;
+  }
+
+  const fields = getProjectFields(projectId);
+  if (!projectDescriptions[projectId] || !fields.tasks.some((task) => task.id === taskId)) {
+    showToast("Tugas tidak ditemukan pada proyek ini.");
+    return;
+  }
+
+  const previousProjectData = savedProjectFields[projectId];
+  savedProjectFields[projectId] = {
+    ...fields,
+    tasks: fields.tasks.map((task) => task.id === taskId
+      ? { ...task, name, status, dueDate }
+      : task),
+  };
+
+  if (!persistProjectFields()) {
+    if (previousProjectData === undefined) delete savedProjectFields[projectId];
+    else savedProjectFields[projectId] = previousProjectData;
+    showToast("Perubahan tidak tersimpan. Periksa penyimpanan browser.");
+    return;
+  }
+
+  renderProjectTasks(projectId);
+  taskEditDialog.close();
+  showToast("Perubahan tugas disimpan di browser ini.");
 });
 
 function renderRoute() {
@@ -423,9 +585,7 @@ taskCreateForm.addEventListener("submit", (event) => {
   dueDateField.setCustomValidity(dueDate ? "" : "Tenggat wajib diisi.");
   if (!taskCreateForm.reportValidity()) return;
 
-  const dateParts = dueDate.split("-").map(Number);
-  const parsedDueDate = new Date(dateParts[0], dateParts[1] - 1, dateParts[2]);
-  if (localDateKey(parsedDueDate) !== dueDate) {
+  if (!isValidDateKey(dueDate)) {
     dueDateField.setCustomValidity("Masukkan tanggal tenggat yang valid.");
     dueDateField.reportValidity();
     return;

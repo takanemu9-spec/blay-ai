@@ -242,6 +242,24 @@
         <div class="edit-dialog-actions"><button class="secondary-button" id="dismiss-task-dialog" type="button">Batal</button><button class="primary-button" type="submit">Simpan tugas</button></div>
       </form>
     </dialog>
+    <dialog class="edit-dialog task-dialog" id="task-edit-dialog" aria-labelledby="task-edit-dialog-title">
+      <form id="task-edit-form">
+        <div class="edit-dialog-heading"><div><p class="eyebrow">TINDAKAN PROYEK</p><h2 id="task-edit-dialog-title">Edit tugas</h2></div><button class="dialog-close" id="close-task-edit" type="button" aria-label="Tutup">×</button></div>
+        <label class="edit-field" for="edit-task-name">Nama tugas<input id="edit-task-name" name="name" type="text" minlength="2" maxlength="120" required></label>
+        <label class="edit-field" for="edit-task-status">Status<select id="edit-task-status" name="status" required><option value="todo">Belum dimulai</option><option value="in_progress">Berjalan</option><option value="done">Selesai</option></select></label>
+        <label class="edit-field" for="edit-task-due-date">Tenggat<input id="edit-task-due-date" name="dueDate" type="date" required></label>
+        <p class="edit-storage-note">Perubahan disimpan di browser ini bersama proyek.</p>
+        <div class="edit-dialog-actions"><button class="secondary-button" id="cancel-task-edit" type="button">Batal</button><button class="primary-button" type="submit">Simpan perubahan</button></div>
+      </form>
+    </dialog>
+    <dialog class="edit-dialog task-dialog" id="task-delete-dialog" aria-labelledby="task-delete-dialog-title">
+      <div class="task-delete-content">
+        <div class="edit-dialog-heading"><div><p class="eyebrow">TINDAKAN PROYEK</p><h2 id="task-delete-dialog-title">Hapus tugas?</h2></div><button class="dialog-close" id="close-task-delete" type="button" aria-label="Tutup">×</button></div>
+        <p class="task-delete-message">Tugas <strong id="task-delete-name"></strong> akan dihapus dari proyek ini.</p>
+        <p class="edit-storage-note">Tindakan ini tidak dapat dibatalkan.</p>
+        <div class="edit-dialog-actions"><button class="secondary-button" id="cancel-task-delete" type="button">Batal</button><button class="danger-button" id="confirm-task-delete" type="button">Hapus tugas</button></div>
+      </div>
+    </dialog>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </body>
 </html>
